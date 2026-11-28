@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<main class="page-main" id="main" tabindex="-1">
+  <header class="page-intro">
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.intro %}{{ page.intro | markdownify }}{% endif %}
+    {% if page.sections %}
+      <nav class="section-links" aria-label="Publication categories">
+        {% for section in page.sections %}
+          <a href="#{{ section.id | escape }}">{{ section.label | escape }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+  </header>
+  <div class="markdown-content">
+    {{ content }}
+  </div>
+</main>

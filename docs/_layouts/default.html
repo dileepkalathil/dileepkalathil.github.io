@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>{% if page.url == '/' %}{{ site.title | escape }} | {{ site.affiliation | escape }}{% else %}{{ page.title | escape }} · {{ site.title | escape }}{% endif %}</title>
+  <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+      <div class="nav-links">
+        {% assign labels = 'Home,Publications,Group,Teaching,Videos' | split: ',' %}
+        {% for label in labels %}
+          {% assign path = '/' %}
+          {% unless forloop.first %}{% assign path = label | downcase | prepend: '/' | append: '/' %}{% endunless %}
+          <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+  </header>
+
+  {{ content }}
+</body>
+</html>
